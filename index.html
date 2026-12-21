@@ -1,163 +1,1244 @@
 <!DOCTYPE html>
-<html lang="th">
+<html lang="th" class="scroll-smooth">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>รับสมัครนักเรียนใหม่ รอบโควตา ปีการศึกษา 2570 | วิทยาลัยเทคนิคสุรินทร์</title>
-  <script src="https://cdn.tailwindcss.com"></script>
-  <link href="https://fonts.googleapis.com/css2?family=Prompt:wght@300;400;500;600;700&display=swap" rel="stylesheet">
-  <style>
-    body { font-family: 'Prompt', sans-serif; }
-  </style>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ระบบรับสมัครนักเรียนใหม่ รอบโควตา 2570 | วิทยาลัยเทคนิคสุรินทร์</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Google Fonts: Prompt & Sarabun -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Prompt:ital,wght@0,300;0,400;0,500;0,600;0,700;1,400&family=Sarabun:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <!-- Font Awesome Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Prompt', 'sans-serif'],
+                        sarabun: ['Sarabun', 'sans-serif'],
+                    },
+                    colors: {
+                        navy: {
+                            50: '#f0f4f8',
+                            100: '#d9e2ec',
+                            200: '#bcccdc',
+                            300: '#9fb3c8',
+                            400: '#829ab1',
+                            500: '#627d98',
+                            600: '#486581',
+                            700: '#334e68',
+                            800: '#1e3a5f',
+                            900: '#0f2342', // สีหลัก กรมท่าเข้ม
+                            950: '#091529',
+                        },
+                        gold: {
+                            50: '#fffbeb',
+                            100: '#fef3c7',
+                            200: '#fde68a',
+                            300: '#fcd34d',
+                            400: '#fbbf24',
+                            500: '#f59e0b', // สีรอง ทองอำพัน
+                            600: '#d97706',
+                            700: '#b45309',
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        /* Custom styles for print and subtle animations */
+        @media print {
+            body * {
+                visibility: hidden;
+            }
+            #printable-slip, #printable-slip * {
+                visibility: visible;
+            }
+            #printable-slip {
+                position: absolute;
+                left: 0;
+                top: 0;
+                width: 100%;
+                box-shadow: none !important;
+                border: 2px solid #0f2342 !important;
+            }
+            .no-print {
+                display: none !important;
+            }
+        }
+        
+        .hero-pattern {
+            background-color: #0f2342;
+            background-image: radial-gradient(rgba(245, 158, 11, 0.12) 1px, transparent 1px), radial-gradient(rgba(255, 255, 255, 0.05) 1px, #0f2342 1px);
+            background-size: 40px 40px;
+            background-position: 0 0, 20px 20px;
+        }
+    </style>
 </head>
-<body class="bg-slate-50 text-slate-800 flex flex-col min-h-screen">
+<body class="bg-slate-50 text-slate-800 antialiased selection:bg-gold-500 selection:text-navy-900">
 
-  <!-- แถบเมนูด้านบน -->
-  <nav class="bg-blue-950 text-white shadow-md sticky top-0 z-50">
-    <div class="max-w-6xl mx-auto px-4 py-3 flex flex-wrap justify-between items-center gap-3">
-      <a href="index.html" class="flex items-center gap-3">
-        <div class="w-10 h-10 rounded-full bg-amber-400 text-blue-950 font-bold flex items-center justify-center text-sm shadow">
-          STC
-        </div>
-        <div>
-          <div class="font-bold text-base leading-tight">วิทยาลัยเทคนิคสุรินทร์</div>
-          <div class="text-xs text-amber-300">ระบบรับสมัครรอบโควตา ปีการศึกษา 2570</div>
-        </div>
-      </a>
-      <div class="flex items-center gap-2 text-sm">
-        <a href="index.html" class="px-3 py-1.5 rounded-lg bg-blue-800 text-amber-300 font-medium">หน้าแรก</a>
-        <a href="apply.html" class="px-3 py-1.5 rounded-lg hover:bg-blue-800 transition">สมัครเรียน</a>
-        <a href="status.html" class="px-3 py-1.5 rounded-lg hover:bg-blue-800 transition">ตรวจสอบสถานะ</a>
-      </div>
-    </div>
-  </nav>
+    <!-- Navbar -->
+    <nav class="sticky top-0 z-40 bg-navy-900/95 backdrop-blur-md border-b border-navy-800 text-white shadow-lg no-print">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex justify-between items-center h-16 sm:h-20">
+                <!-- Logo & Institution Name -->
+                <div class="flex items-center space-x-3">
+                    <div class="w-10 h-10 sm:w-12 sm:h-12 rounded-xl bg-gradient-to-br from-gold-400 to-gold-600 flex items-center justify-center text-navy-950 font-bold text-xl shadow-md border border-gold-300">
+                        <i class="fa-solid fa-gear fa-spin-pulse" style="--fa-animation-duration: 8s;"></i>
+                    </div>
+                    <div>
+                        <h1 class="font-bold text-base sm:text-lg leading-tight text-white tracking-wide">วิทยาลัยเทคนิคสุรินทร์</h1>
+                        <p class="text-[11px] sm:text-xs text-gold-400 font-medium tracking-wider">SURIN TECHNICAL COLLEGE</p>
+                    </div>
+                </div>
 
-  <!-- ส่วนหัว (Hero Section) -->
-  <header class="bg-gradient-to-br from-blue-950 via-blue-900 to-indigo-950 text-white py-16 px-4">
-    <div class="max-w-5xl mx-auto text-center">
-      <span class="inline-block bg-amber-400/20 text-amber-300 border border-amber-400/40 px-4 py-1 rounded-full text-sm font-medium mb-4">
-        เปิดรับสมัครรอบโควตา ปีการศึกษา 2570
-      </span>
-      <h1 class="text-3xl md:text-5xl font-bold mb-4 leading-tight">
-        รับสมัครนักเรียนใหม่ ระดับ ปวช.<br>
-        <span class="text-amber-400">วิทยาลัยเทคนิคสุรินทร์</span>
-      </h1>
-      <p class="text-blue-100 text-base md:text-lg max-w-2xl mx-auto mb-8">
-        สำหรับนักเรียนชั้นมัธยมศึกษาปีที่ 3 (ม.3) หรือเทียบเท่า ประเภทโควตาพิเศษและโควตาทั่วไป สมัครออนไลน์ได้ง่ายๆ ตลอด 24 ชั่วโมง
-      </p>
-      <div class="flex flex-wrap justify-center gap-4">
-        <a href="apply.html" class="bg-amber-400 hover:bg-amber-300 text-blue-950 font-bold px-8 py-3.5 rounded-xl shadow-lg transition transform hover:-translate-y-0.5">
-          กรอกใบสมัครออนไลน์
-        </a>
-        <a href="status.html" class="bg-white/10 hover:bg-white/20 border border-white/30 text-white font-medium px-8 py-3.5 rounded-xl transition">
-          ตรวจสอบสถานะการสมัคร
-        </a>
-      </div>
-    </div>
-  </header>
+                <!-- Desktop Navigation -->
+                <div class="hidden md:flex items-center space-x-6 text-sm font-medium">
+                    <a href="#timeline" class="text-slate-200 hover:text-gold-400 transition-colors">กำหนดการ</a>
+                    <a href="#majors" class="text-slate-200 hover:text-gold-400 transition-colors">สาขาที่เปิดรับ</a>
+                    <a href="#apply-section" onclick="switchTab('apply')" class="text-slate-200 hover:text-gold-400 transition-colors">สมัครเรียนออนไลน์</a>
+                    <button onclick="goToCheckStatus()" class="bg-navy-800 hover:bg-navy-700 text-gold-400 border border-gold-500/40 px-4 py-2 rounded-lg transition-all flex items-center gap-2 shadow-sm">
+                        <i class="fa-solid fa-magnifying-glass"></i>
+                        <span>ตรวจสอบสถานะ</span>
+                    </button>
+                </div>
 
-  <main class="max-w-6xl mx-auto px-4 py-12 flex-grow space-y-14 w-full">
+                <!-- Mobile Action Button -->
+                <div class="flex md:hidden items-center gap-2">
+                    <button onclick="goToCheckStatus()" class="bg-navy-800 text-gold-400 border border-gold-500/40 px-3 py-1.5 rounded-lg text-xs font-medium flex items-center gap-1.5">
+                        <i class="fa-solid fa-magnifying-glass"></i>
+                        <span>เช็กสถานะ</span>
+                    </button>
+                </div>
+            </div>
+        </div>
+    </nav>
 
-    <!-- กำหนดการรับสมัคร -->
-    <section>
-      <h2 class="text-2xl font-bold text-blue-950 mb-6 flex items-center gap-2">
-        <span class="w-2 h-7 bg-amber-400 rounded-full inline-block"></span>
-        กำหนดการสำคัญ
-      </h2>
-      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
-        <div class="bg-white p-5 rounded-xl shadow-sm border border-slate-200">
-          <div class="text-xs font-bold text-amber-600 uppercase mb-1">ขั้นตอนที่ 1</div>
-          <div class="font-bold text-blue-950 text-lg">รับสมัครออนไลน์</div>
-          <div class="text-sm text-slate-600 mt-1">ระบุวันที่เปิด-ปิดรับสมัคร</div>
+    <!-- 1. Hero Section -->
+    <header class="hero-pattern relative overflow-hidden text-white pt-12 pb-20 sm:pt-20 sm:pb-28 border-b-4 border-gold-500 no-print">
+        <!-- Decorative Glow -->
+        <div class="absolute top-0 right-0 -mr-20 -mt-20 w-80 h-80 rounded-full bg-gold-500/10 blur-3xl pointer-events-none"></div>
+        <div class="absolute bottom-0 left-0 -ml-20 -mb-20 w-80 h-80 rounded-full bg-blue-500/10 blur-3xl pointer-events-none"></div>
+
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10 text-center">
+            <!-- Badge -->
+            <div class="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-navy-800/80 border border-gold-400/40 text-gold-300 text-xs sm:text-sm font-medium mb-6 shadow-inner">
+                <span class="w-2 h-2 rounded-full bg-gold-400 animate-ping"></span>
+                <span>สำหรับนักเรียนที่กำลังศึกษาอยู่ชั้นมัธยมศึกษาปีที่ 3 (ม.3)</span>
+            </div>
+
+            <!-- Main Titles -->
+            <h2 class="text-2xl sm:text-4xl lg:text-5xl font-bold tracking-tight mb-4 leading-snug">
+                เปิดรับสมัครนักเรียนใหม่ <span class="text-transparent bg-clip-text bg-gradient-to-r from-gold-300 via-gold-400 to-amber-500">รอบโควตา</span>
+                <br class="hidden sm:inline" /> ประจำปีการศึกษา 2570
+            </h2>
+            
+            <p class="text-base sm:text-xl text-slate-200 font-light max-w-3xl mx-auto mb-3">
+                ระดับประกาศนียบัตรวิชาชีพ (<strong class="font-semibold text-white">ปวช.</strong>) วิทยาลัยเทคนิคสุรินทร์
+            </p>
+            <p class="text-xs sm:text-sm text-slate-400 max-w-2xl mx-auto mb-8">
+                สำนักงานคณะกรรมการการอาชีวศึกษา (สอศ.) • สร้างคนดี มีฝีมือ มีงานทำ ก้าวทันเทคโนโลยีสมัยใหม่
+            </p>
+
+            <!-- CTA Buttons -->
+            <div class="flex flex-col sm:flex-row justify-center items-center gap-4">
+                <a href="#apply-section" onclick="switchTab('apply')" class="w-full sm:w-auto px-8 py-4 rounded-xl bg-gradient-to-r from-gold-500 to-amber-500 hover:from-gold-400 hover:to-amber-400 text-navy-950 font-bold text-base sm:text-lg shadow-lg shadow-gold-500/25 transform hover:-translate-y-0.5 transition-all flex items-center justify-center gap-2.5">
+                    <i class="fa-solid fa-pen-to-square"></i>
+                    <span>สมัครเรียนออนไลน์ทันที</span>
+                </a>
+                <button onclick="goToCheckStatus()" class="w-full sm:w-auto px-8 py-4 rounded-xl bg-navy-800/90 hover:bg-navy-700 text-white border border-slate-600 hover:border-gold-400 font-semibold text-base sm:text-lg transition-all flex items-center justify-center gap-2.5">
+                    <i class="fa-solid fa-file-circle-check text-gold-400"></i>
+                    <span>ตรวจสอบสถานะ / พิมพ์ใบสมัคร</span>
+                </button>
+            </div>
+
+            <!-- Quick Stats -->
+            <div class="grid grid-cols-2 sm:grid-cols-4 gap-4 max-w-4xl mx-auto mt-14 pt-8 border-t border-navy-800/80 text-center">
+                <div>
+                    <div class="text-2xl sm:text-3xl font-bold text-gold-400">9</div>
+                    <div class="text-xs sm:text-sm text-slate-300 mt-1">สาขาวิชาที่เปิดรับ</div>
+                </div>
+                <div>
+                    <div class="text-2xl sm:text-3xl font-bold text-gold-400">420</div>
+                    <div class="text-xs sm:text-sm text-slate-300 mt-1">จำนวนรับรอบโควตา (คน)</div>
+                </div>
+                <div>
+                    <div class="text-2xl sm:text-3xl font-bold text-gold-400">100%</div>
+                    <div class="text-xs sm:text-sm text-slate-300 mt-1">สมัครออนไลน์ฟรี ไม่มีค่าใช้จ่าย</div>
+                </div>
+                <div>
+                    <div class="text-2xl sm:text-3xl font-bold text-gold-400">2.00+</div>
+                    <div class="text-xs sm:text-sm text-slate-300 mt-1">เกรดเฉลี่ยสะสมขั้นต่ำ (GPAX)</div>
+                </div>
+            </div>
         </div>
-        <div class="bg-white p-5 rounded-xl shadow-sm border border-slate-200">
-          <div class="text-xs font-bold text-amber-600 uppercase mb-1">ขั้นตอนที่ 2</div>
-          <div class="font-bold text-blue-950 text-lg">ประกาศรายชื่อ</div>
-          <div class="text-sm text-slate-600 mt-1">ระบุวันประกาศผู้มีสิทธิ์สอบ</div>
+    </header>
+
+    <!-- 2. Timeline / Key Dates Section -->
+    <section id="timeline" class="py-12 sm:py-16 bg-white border-b border-slate-200 no-print">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center mb-10">
+                <span class="text-gold-600 font-semibold text-xs sm:text-sm uppercase tracking-wider">SCHEDULE 2570</span>
+                <h3 class="text-2xl sm:text-3xl font-bold text-navy-900 mt-1">กำหนดการรับสมัครรอบโควตา</h3>
+                <div class="w-16 h-1 bg-gold-500 mx-auto mt-3 rounded-full"></div>
+            </div>
+
+            <!-- Timeline Steps Grid -->
+            <div class="grid grid-cols-1 md:grid-cols-4 gap-6 relative">
+                <!-- Step 1 -->
+                <div class="bg-slate-50 rounded-2xl p-6 border-2 border-gold-500 shadow-md relative overflow-hidden">
+                    <div class="absolute top-0 right-0 bg-gold-500 text-navy-950 text-[10px] font-bold px-3 py-1 rounded-bl-xl">
+                        กำลังเปิดรับสมัคร
+                    </div>
+                    <div class="w-12 h-12 rounded-xl bg-navy-900 text-gold-400 flex items-center justify-center text-xl font-bold mb-4 shadow">
+                        <i class="fa-solid fa-laptop-file"></i>
+                    </div>
+                    <div class="text-xs font-semibold text-gold-600 mb-1">ขั้นตอนที่ 1</div>
+                    <h4 class="text-lg font-bold text-navy-900 mb-2">รับสมัครออนไลน์</h4>
+                    <p class="text-sm font-semibold text-navy-700 bg-gold-100/70 px-3 py-1.5 rounded-lg inline-block mb-2">
+                        1 พ.ย. 2569 – 15 ม.ค. 2570
+                    </p>
+                    <p class="text-xs text-slate-600 leading-relaxed">
+                        กรอกข้อมูลผ่านระบบออนไลน์ เลือกสาขาวิชา 2 อันดับ และอัปโหลดเอกสารประกอบการสมัคร
+                    </p>
+                </div>
+
+                <!-- Step 2 -->
+                <div class="bg-white rounded-2xl p-6 border border-slate-200 shadow-sm hover:border-navy-300 transition-colors">
+                    <div class="w-12 h-12 rounded-xl bg-navy-100 text-navy-800 flex items-center justify-center text-xl font-bold mb-4">
+                        <i class="fa-solid fa-bullhorn"></i>
+                    </div>
+                    <div class="text-xs font-semibold text-slate-500 mb-1">ขั้นตอนที่ 2</div>
+                    <h4 class="text-lg font-bold text-navy-900 mb-2">ประกาศรายชื่อผู้มีสิทธิ์</h4>
+                    <p class="text-sm font-semibold text-navy-700 bg-slate-100 px-3 py-1.5 rounded-lg inline-block mb-2">
+                        22 มกราคม 2570
+                    </p>
+                    <p class="text-xs text-slate-600 leading-relaxed">
+                        ตรวจสอบรายชื่อผู้ผ่านการคัดเลือกเกณฑ์โควตา ผ่านเว็บไซต์วิทยาลัยเทคนิคสุรินทร์
+                    </p>
+                </div>
+
+                <!-- Step 3 -->
+                <div class="bg-white rounded-2xl p-6 border border-slate-200 shadow-sm hover:border-navy-300 transition-colors">
+                    <div class="w-12 h-12 rounded-xl bg-navy-100 text-navy-800 flex items-center justify-center text-xl font-bold mb-4">
+                        <i class="fa-solid fa-user-check"></i>
+                    </div>
+                    <div class="text-xs font-semibold text-slate-500 mb-1">ขั้นตอนที่ 3</div>
+                    <h4 class="text-lg font-bold text-navy-900 mb-2">สอบสัมภาษณ์ & ตรวจร่างกาย</h4>
+                    <p class="text-sm font-semibold text-navy-700 bg-slate-100 px-3 py-1.5 rounded-lg inline-block mb-2">
+                        30 มกราคม 2570
+                    </p>
+                    <p class="text-xs text-slate-600 leading-relaxed">
+                        นำใบสมัครตัวจริงและเอกสารฉบับจริงมายื่นสัมภาษณ์ ณ แผนกวิชาที่ผ่านการคัดเลือก
+                    </p>
+                </div>
+
+                <!-- Step 4 -->
+                <div class="bg-white rounded-2xl p-6 border border-slate-200 shadow-sm hover:border-navy-300 transition-colors">
+                    <div class="w-12 h-12 rounded-xl bg-navy-100 text-navy-800 flex items-center justify-center text-xl font-bold mb-4">
+                        <i class="fa-solid fa-graduation-cap"></i>
+                    </div>
+                    <div class="text-xs font-semibold text-slate-500 mb-1">ขั้นตอนที่ 4</div>
+                    <h4 class="text-lg font-bold text-navy-900 mb-2">รายงานตัวและมอบตัว</h4>
+                    <p class="text-sm font-semibold text-navy-700 bg-slate-100 px-3 py-1.5 rounded-lg inline-block mb-2">
+                        14 กุมภาพันธ์ 2570
+                    </p>
+                    <p class="text-xs text-slate-600 leading-relaxed">
+                        ยืนยันสิทธิ์เข้าศึกษาต่อ ชำระค่าบำรุงการศึกษา และวัดตัวตัดชุดเครื่องแบบนักศึกษา
+                    </p>
+                </div>
+            </div>
         </div>
-        <div class="bg-white p-5 rounded-xl shadow-sm border border-slate-200">
-          <div class="text-xs font-bold text-amber-600 uppercase mb-1">ขั้นตอนที่ 3</div>
-          <div class="font-bold text-blue-950 text-lg">สอบสัมภาษณ์</div>
-          <div class="text-sm text-slate-600 mt-1">ระบุวันสอบสัมภาษณ์</div>
-        </div>
-        <div class="bg-white p-5 rounded-xl shadow-sm border border-slate-200">
-          <div class="text-xs font-bold text-amber-600 uppercase mb-1">ขั้นตอนที่ 4</div>
-          <div class="font-bold text-blue-950 text-lg">รายงานตัว / มอบตัว</div>
-          <div class="text-sm text-slate-600 mt-1">ระบุวันรายงานตัว</div>
-        </div>
-      </div>
     </section>
 
-    <!-- สาขาวิชาที่เปิดรับ -->
-    <section>
-      <div class="flex flex-wrap justify-between items-end gap-4 mb-6">
-        <h2 class="text-2xl font-bold text-blue-950 flex items-center gap-2">
-          <span class="w-2 h-7 bg-amber-400 rounded-full inline-block"></span>
-          สาขาวิชาที่เปิดรับสมัคร (ปวช.)
-        </h2>
-        <div class="flex gap-2 text-sm">
-          <button onclick="filterMajor('all')" class="filter-btn bg-blue-950 text-white px-4 py-1.5 rounded-lg">ทั้งหมด</button>
-          <button onclick="filterMajor('ind')" class="filter-btn bg-white border border-slate-300 text-slate-700 px-4 py-1.5 rounded-lg">ช่างอุตสาหกรรม</button>
-          <button onclick="filterMajor('com')" class="filter-btn bg-white border border-slate-300 text-slate-700 px-4 py-1.5 rounded-lg">พาณิชยกรรม / ไอที</button>
-        </div>
-      </div>
+    <!-- 3. Majors / Departments Section -->
+    <section id="majors" class="py-12 sm:py-16 bg-slate-50 border-b border-slate-200 no-print">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex flex-col md:flex-row md:items-end justify-between mb-10 gap-4">
+                <div>
+                    <span class="text-gold-600 font-semibold text-xs sm:text-sm uppercase tracking-wider">PROGRAMS & QUOTA</span>
+                    <h3 class="text-2xl sm:text-3xl font-bold text-navy-900 mt-1">สาขาวิชาที่เปิดรับสมัคร (ระดับ ปวช.)</h3>
+                </div>
+                <!-- Category Filter Buttons -->
+                <div class="flex flex-wrap gap-2">
+                    <button onclick="filterMajors('all')" id="filter-all" class="major-filter-btn active px-4 py-2 rounded-xl text-xs sm:text-sm font-semibold bg-navy-900 text-white shadow-sm transition-all">
+                        ทั้งหมด (9 สาขา)
+                    </button>
+                    <button onclick="filterMajors('industrial')" id="filter-industrial" class="major-filter-btn px-4 py-2 rounded-xl text-xs sm:text-sm font-semibold bg-white text-slate-700 border border-slate-200 hover:bg-slate-100 transition-all">
+                        <i class="fa-solid fa-wrench mr-1.5 text-gold-600"></i>ประเภทวิชาอุตสาหกรรม
+                    </button>
+                    <button onclick="filterMajors('tech')" id="filter-tech" class="major-filter-btn px-4 py-2 rounded-xl text-xs sm:text-sm font-semibold bg-white text-slate-700 border border-slate-200 hover:bg-slate-100 transition-all">
+                        <i class="fa-solid fa-laptop-code mr-1.5 text-blue-600"></i>พาณิชยกรรม / เทคโนโลยีฯ
+                    </button>
+                </div>
+            </div>
 
-      <div id="majorList" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
-        <!-- รายการสาขาจะถูกสร้างด้วย JavaScript ด้านล่าง -->
-      </div>
+            <!-- Majors Cards Grid -->
+            <div id="majors-grid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+                <!-- Cards will be populated by JavaScript -->
+            </div>
+        </div>
     </section>
 
-  </main>
+    <!-- 4 & 5. Application Form & Status Check Section -->
+    <section id="apply-section" class="py-12 sm:py-16 bg-white">
+        <div class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8">
+            
+            <!-- Mode Switcher Tabs -->
+            <div class="flex rounded-2xl bg-slate-100 p-1.5 mb-8 max-w-xl mx-auto border border-slate-200 shadow-inner no-print">
+                <button id="tab-btn-apply" onclick="switchTab('apply')" class="flex-1 py-3 px-4 rounded-xl text-sm sm:text-base font-bold transition-all flex items-center justify-center gap-2 bg-navy-900 text-white shadow">
+                    <i class="fa-solid fa-file-signature text-gold-400"></i>
+                    <span>กรอกใบสมัครรอบโควตา</span>
+                </button>
+                <button id="tab-btn-status" onclick="switchTab('status')" class="flex-1 py-3 px-4 rounded-xl text-sm sm:text-base font-bold transition-all flex items-center justify-center gap-2 text-slate-600 hover:text-navy-900">
+                    <i class="fa-solid fa-magnifying-glass"></i>
+                    <span>ตรวจสอบสถานะการสมัคร</span>
+                </button>
+            </div>
 
-  <!-- ส่วนท้าย -->
-  <footer class="bg-blue-950 text-blue-200 text-center py-6 px-4 text-sm mt-12">
-    <p class="font-medium text-white">งานรับสมัครนักเรียนนักศึกษา วิทยาลัยเทคนิคสุรินทร์</p>
-    <p class="text-xs mt-1 text-blue-300">ระบบรับสมัครออนไลน์ รอบโควตา ประจำปีการศึกษา 2570</p>
-  </footer>
+            <!-- VIEW 1: APPLICATION FORM -->
+            <div id="view-apply" class="no-print">
+                <div class="bg-white rounded-3xl shadow-xl border border-slate-200 overflow-hidden">
+                    <!-- Form Header -->
+                    <div class="bg-gradient-to-r from-navy-900 to-navy-800 px-6 py-6 sm:px-10 sm:py-8 text-white border-b-4 border-gold-500">
+                        <div class="flex items-center justify-between">
+                            <div>
+                                <span class="text-gold-400 text-xs font-bold uppercase tracking-wider">ONLINE APPLICATION FORM</span>
+                                <h3 class="text-xl sm:text-2xl font-bold mt-1">แบบฟอร์มรับสมัครนักเรียนใหม่ รอบโควตา 2570</h3>
+                                <p class="text-xs sm:text-sm text-slate-300 mt-1">กรุณากรอกข้อมูลที่เป็นความจริงให้ครบถ้วน เพื่อใช้ในการพิจารณาคัดเลือก</p>
+                            </div>
+                            <div class="hidden sm:flex w-14 h-14 rounded-2xl bg-white/10 items-center justify-center text-gold-400 text-2xl border border-white/20">
+                                <i class="fa-solid fa-id-card"></i>
+                            </div>
+                        </div>
+                    </div>
 
-  <script>
-    // แก้ไขรายชื่อสาขาวิชาได้ที่นี่
-    const majors = [
-      { code: '20101', name: 'ช่างยนต์', group: 'ind', groupLabel: 'ประเภทวิชาอุตสาหกรรม' },
-      { code: '20102', name: 'ช่างกลโรงงาน', group: 'ind', groupLabel: 'ประเภทวิชาอุตสาหกรรม' },
-      { code: '20103', name: 'ช่างเชื่อมโลหะ', group: 'ind', groupLabel: 'ประเภทวิชาอุตสาหกรรม' },
-      { code: '20104', name: 'ช่างไฟฟ้ากำลัง', group: 'ind', groupLabel: 'ประเภทวิชาอุตสาหกรรม' },
-      { code: '20105', name: 'ช่างอิเล็กทรอนิกส์', group: 'ind', groupLabel: 'ประเภทวิชาอุตสาหกรรม' },
-      { code: '20106', name: 'ช่างก่อสร้าง', group: 'ind', groupLabel: 'ประเภทวิชาอุตสาหกรรม' },
-      { code: '20201', name: 'การบัญชี', group: 'com', groupLabel: 'ประเภทวิชาพาณิชยกรรม' },
-      { code: '20204', name: 'คอมพิวเตอร์ธุรกิจ', group: 'com', groupLabel: 'ประเภทวิชาพาณิชยกรรม' },
-      { code: '21901', name: 'เทคโนโลยีสารสนเทศ', group: 'com', groupLabel: 'ประเภทวิชาเทคโนโลยีสารสนเทศ' }
-    ];
+                    <!-- Form Body -->
+                    <form id="quota-form" class="p-6 sm:p-10 space-y-8" novalidate>
+                        
+                        <!-- Section 1: ข้อมูลส่วนตัวผู้สมัคร -->
+                        <div class="space-y-4">
+                            <div class="flex items-center gap-3 pb-2 border-b border-slate-200">
+                                <span class="w-8 h-8 rounded-lg bg-navy-900 text-gold-400 font-bold flex items-center justify-center text-sm">1</span>
+                                <h4 class="text-lg font-bold text-navy-900">ข้อมูลส่วนตัวผู้สมัคร</h4>
+                            </div>
 
-    function renderMajors(filter) {
-      const container = document.getElementById('majorList');
-      const filtered = filter === 'all' ? majors : majors.filter(m => m.group === filter);
-      container.innerHTML = filtered.map(m => `
-        <div class="bg-white rounded-xl p-5 shadow-sm border border-slate-200 hover:border-amber-400 transition flex flex-col justify-between">
-          <div>
-            <span class="text-xs font-medium px-2.5 py-1 rounded-full ${m.group === 'ind' ? 'bg-blue-50 text-blue-800' : 'bg-amber-50 text-amber-800'}">
-              ${m.groupLabel}
-            </span>
-            <h3 class="text-lg font-bold text-blue-950 mt-3">${m.name}</h3>
-            <p class="text-xs text-slate-500 mt-0.5">รหัสสาขา: ${m.code}</p>
-          </div>
-          <a href="apply.html?major=${encodeURIComponent(m.name)}"
-             class="mt-4 block text-center text-sm font-medium bg-slate-100 hover:bg-amber-400 hover:text-blue-950 text-blue-900 py-2 rounded-lg transition">
-            เลือกสมัครสาขานี้
-          </a>
+                            <div class="grid grid-cols-1 sm:grid-cols-12 gap-4">
+                                <!-- คำนำหน้า -->
+                                <div class="sm:col-span-3">
+                                    <label class="block text-sm font-semibold text-slate-700 mb-1.5">คำนำหน้า <span class="text-red-500">*</span></label>
+                                    <select id="prefix" required class="w-full rounded-xl border border-slate-300 px-4 py-3 text-sm focus:border-navy-800 focus:ring-2 focus:ring-navy-800/20 outline-none bg-white">
+                                        <option value="">-- เลือก --</option>
+                                        <option value="เด็กชาย">เด็กชาย</option>
+                                        <option value="เด็กหญิง">เด็กหญิง</option>
+                                        <option value="นาย">นาย</option>
+                                        <option value="นางสาว">นางสาว</option>
+                                    </select>
+                                </div>
+                                <!-- ชื่อจริง -->
+                                <div class="sm:col-span-4">
+                                    <label class="block text-sm font-semibold text-slate-700 mb-1.5">ชื่อ (ภาษาไทย) <span class="text-red-500">*</span></label>
+                                    <input type="text" id="firstName" placeholder="เช่น ภาคภูมิ" required class="w-full rounded-xl border border-slate-300 px-4 py-3 text-sm focus:border-navy-800 focus:ring-2 focus:ring-navy-800/20 outline-none">
+                                </div>
+                                <!-- นามสกุล -->
+                                <div class="sm:col-span-5">
+                                    <label class="block text-sm font-semibold text-slate-700 mb-1.5">นามสกุล (ภาษาไทย) <span class="text-red-500">*</span></label>
+                                    <input type="text" id="lastName" placeholder="เช่น รักเรียนดี" required class="w-full rounded-xl border border-slate-300 px-4 py-3 text-sm focus:border-navy-800 focus:ring-2 focus:ring-navy-800/20 outline-none">
+                                </div>
+                            </div>
+
+                            <div class="grid grid-cols-1 sm:grid-cols-3 gap-4">
+                                <!-- เลขบัตรประชาชน 13 หลัก -->
+                                <div>
+                                    <label class="block text-sm font-semibold text-slate-700 mb-1.5">เลขประจำตัวประชาชน 13 หลัก <span class="text-red-500">*</span></label>
+                                    <input type="text" id="nationalId" maxlength="13" inputmode="numeric" placeholder="กรอกตัวเลข 13 หลัก" required class="w-full rounded-xl border border-slate-300 px-4 py-3 text-sm font-mono tracking-wider focus:border-navy-800 focus:ring-2 focus:ring-navy-800/20 outline-none">
+                                    <p class="text-[11px] text-slate-500 mt-1">ใช้สำหรับตรวจสอบสถานะการสมัคร</p>
+                                </div>
+                                <!-- วันเดือนปีเกิด -->
+                                <div>
+                                    <label class="block text-sm font-semibold text-slate-700 mb-1.5">วัน/เดือน/ปีเกิด (ค.ศ.) <span class="text-red-500">*</span></label>
+                                    <input type="date" id="dob" required class="w-full rounded-xl border border-slate-300 px-4 py-3 text-sm focus:border-navy-800 focus:ring-2 focus:ring-navy-800/20 outline-none">
+                                </div>
+                                <!-- เบอร์โทรศัพท์ -->
+                                <div>
+                                    <label class="block text-sm font-semibold text-slate-700 mb-1.5">เบอร์โทรศัพท์ที่ติดต่อได้ <span class="text-red-500">*</span></label>
+                                    <input type="tel" id="phone" maxlength="10" inputmode="numeric" placeholder="08XXXXXXXX" required class="w-full rounded-xl border border-slate-300 px-4 py-3 text-sm font-mono focus:border-navy-800 focus:ring-2 focus:ring-navy-800/20 outline-none">
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Section 2: ข้อมูลการศึกษาเดิม -->
+                        <div class="space-y-4">
+                            <div class="flex items-center gap-3 pb-2 border-b border-slate-200">
+                                <span class="w-8 h-8 rounded-lg bg-navy-900 text-gold-400 font-bold flex items-center justify-center text-sm">2</span>
+                                <h4 class="text-lg font-bold text-navy-900">ข้อมูลการศึกษาเดิม (ระดับชั้น ม.3)</h4>
+                            </div>
+
+                            <div class="grid grid-cols-1 sm:grid-cols-12 gap-4">
+                                <!-- ชื่อโรงเรียนเดิม -->
+                                <div class="sm:col-span-6">
+                                    <label class="block text-sm font-semibold text-slate-700 mb-1.5">ชื่อโรงเรียนเดิม <span class="text-red-500">*</span></label>
+                                    <input type="text" id="schoolName" placeholder="เช่น โรงเรียนสุรวิทยาคาร" required class="w-full rounded-xl border border-slate-300 px-4 py-3 text-sm focus:border-navy-800 focus:ring-2 focus:ring-navy-800/20 outline-none">
+                                </div>
+                                <!-- จังหวัด -->
+                                <div class="sm:col-span-3">
+                                    <label class="block text-sm font-semibold text-slate-700 mb-1.5">จังหวัด <span class="text-red-500">*</span></label>
+                                    <select id="schoolProvince" required class="w-full rounded-xl border border-slate-300 px-4 py-3 text-sm focus:border-navy-800 focus:ring-2 focus:ring-navy-800/20 outline-none bg-white">
+                                        <option value="สุรินทร์" selected>สุรินทร์</option>
+                                        <option value="บุรีรัมย์">บุรีรัมย์</option>
+                                        <option value="ศรีสะเกษ">ศรีสะเกษ</option>
+                                        <option value="ร้อยเอ็ด">ร้อยเอ็ด</option>
+                                        <option value="นครราชสีมา">นครราชสีมา</option>
+                                        <option value="อุบลราชธานี">อุบลราชธานี</option>
+                                        <option value="อื่นๆ">จังหวัดอื่นๆ</option>
+                                    </select>
+                                </div>
+                                <!-- เกรดเฉลี่ยสะสม GPAX -->
+                                <div class="sm:col-span-3">
+                                    <label class="block text-sm font-semibold text-slate-700 mb-1.5">เกรดเฉลี่ยสะสม (GPAX) <span class="text-red-500">*</span></label>
+                                    <input type="number" id="gpax" step="0.01" min="2.00" max="4.00" placeholder="เช่น 3.25" required class="w-full rounded-xl border border-slate-300 px-4 py-3 text-sm font-mono focus:border-navy-800 focus:ring-2 focus:ring-navy-800/20 outline-none">
+                                    <p class="text-[11px] text-slate-500 mt-1">4 หรือ 5 ภาคเรียน (ขั้นต่ำ 2.00)</p>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Section 3: การเลือกสาขาวิชา -->
+                        <div class="space-y-4">
+                            <div class="flex items-center gap-3 pb-2 border-b border-slate-200">
+                                <span class="w-8 h-8 rounded-lg bg-navy-900 text-gold-400 font-bold flex items-center justify-center text-sm">3</span>
+                                <h4 class="text-lg font-bold text-navy-900">การเลือกสาขาวิชาที่ต้องการสมัคร</h4>
+                            </div>
+                            <p class="text-xs sm:text-sm text-slate-600 bg-amber-50 border border-amber-200 text-amber-900 px-4 py-2.5 rounded-xl flex items-center gap-2">
+                                <i class="fa-solid fa-circle-info text-gold-600"></i>
+                                <span>ผู้สมัครสามารถเลือกสาขาวิชาได้สูงสุด <strong>2 อันดับ</strong> (อันดับที่ 1 และอันดับที่ 2 ต้องไม่ซ้ำกัน)</span>
+                            </p>
+
+                            <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                                <!-- อันดับที่ 1 -->
+                                <div class="p-4 rounded-2xl bg-navy-50/70 border border-navy-200">
+                                    <label class="block text-sm font-bold text-navy-900 mb-2">
+                                        <span class="inline-block bg-navy-900 text-gold-400 text-xs px-2 py-0.5 rounded mr-1">อันดับที่ 1</span>
+                                        สาขาวิชาหลักที่ต้องการเรียน <span class="text-red-500">*</span>
+                                    </label>
+                                    <select id="major1" required class="w-full rounded-xl border border-slate-300 px-4 py-3 text-sm focus:border-navy-800 focus:ring-2 focus:ring-navy-800/20 outline-none bg-white">
+                                        <option value="">-- เลือกสาขาวิชาอันดับที่ 1 --</option>
+                                    </select>
+                                </div>
+
+                                <!-- อันดับที่ 2 -->
+                                <div class="p-4 rounded-2xl bg-slate-50 border border-slate-200">
+                                    <label class="block text-sm font-bold text-slate-800 mb-2">
+                                        <span class="inline-block bg-slate-600 text-white text-xs px-2 py-0.5 rounded mr-1">อันดับที่ 2</span>
+                                        สาขาวิชาสำรอง <span class="text-red-500">*</span>
+                                    </label>
+                                    <select id="major2" required class="w-full rounded-xl border border-slate-300 px-4 py-3 text-sm focus:border-navy-800 focus:ring-2 focus:ring-navy-800/20 outline-none bg-white">
+                                        <option value="">-- เลือกสาขาวิชาอันดับที่ 2 --</option>
+                                    </select>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Section 4: การอัปโหลดเอกสารประกอบการสมัคร -->
+                        <div class="space-y-4">
+                            <div class="flex items-center gap-3 pb-2 border-b border-slate-200">
+                                <span class="w-8 h-8 rounded-lg bg-navy-900 text-gold-400 font-bold flex items-center justify-center text-sm">4</span>
+                                <h4 class="text-lg font-bold text-navy-900">เอกสารประกอบการสมัคร (ไฟล์ภาพ หรือ PDF)</h4>
+                            </div>
+
+                            <div class="grid grid-cols-1 sm:grid-cols-2 gap-6">
+                                <!-- อัปโหลดรูปถ่าย -->
+                                <div class="border-2 border-dashed border-slate-300 hover:border-navy-600 rounded-2xl p-5 text-center transition-colors bg-slate-50/50 relative">
+                                    <input type="file" id="photoUpload" accept="image/*" class="hidden" onchange="handleFilePreview(this, 'photo')">
+                                    <div id="photo-preview-box" class="flex flex-col items-center justify-center">
+                                        <div class="w-16 h-20 rounded-xl bg-navy-100 text-navy-700 flex flex-col items-center justify-center mb-3 border border-navy-200">
+                                            <i class="fa-solid fa-user-tie text-2xl"></i>
+                                            <span class="text-[10px] mt-1 font-medium">1 หรือ 1.5 นิ้ว</span>
+                                        </div>
+                                        <p class="text-sm font-bold text-navy-900">รูปถ่ายหน้าตรงชุดนักเรียน <span class="text-red-500">*</span></p>
+                                        <p class="text-xs text-slate-500 mt-1 mb-3">รองรับไฟล์ JPG, PNG (ไม่เกิน 5MB)</p>
+                                        <button type="button" onclick="document.getElementById('photoUpload').click()" class="px-4 py-2 rounded-xl bg-white border border-slate-300 hover:bg-navy-50 text-navy-900 text-xs font-semibold shadow-sm transition-all">
+                                            <i class="fa-solid fa-cloud-arrow-up mr-1.5 text-gold-600"></i>เลือกไฟล์รูปถ่าย
+                                        </button>
+                                    </div>
+                                    <div id="photo-selected-info" class="hidden mt-3 text-xs font-medium text-emerald-700 bg-emerald-50 border border-emerald-200 py-1.5 px-3 rounded-lg"></div>
+                                </div>
+
+                                <!-- อัปโหลดใบ ปพ.1 -->
+                                <div class="border-2 border-dashed border-slate-300 hover:border-navy-600 rounded-2xl p-5 text-center transition-colors bg-slate-50/50 relative">
+                                    <input type="file" id="transcriptUpload" accept="image/*,.pdf" class="hidden" onchange="handleFilePreview(this, 'transcript')">
+                                    <div id="transcript-preview-box" class="flex flex-col items-center justify-center">
+                                        <div class="w-16 h-20 rounded-xl bg-amber-100 text-amber-800 flex flex-col items-center justify-center mb-3 border border-amber-200">
+                                            <i class="fa-solid fa-file-lines text-2xl"></i>
+                                            <span class="text-[10px] mt-1 font-medium">ปพ.1 / ปพ.7</span>
+                                        </div>
+                                        <p class="text-sm font-bold text-navy-900">ใบรับรองผลการเรียน (ปพ.1) <span class="text-red-500">*</span></p>
+                                        <p class="text-xs text-slate-500 mt-1 mb-3">รองรับไฟล์ PDF, JPG, PNG (ไม่เกิน 5MB)</p>
+                                        <button type="button" onclick="document.getElementById('transcriptUpload').click()" class="px-4 py-2 rounded-xl bg-white border border-slate-300 hover:bg-navy-50 text-navy-900 text-xs font-semibold shadow-sm transition-all">
+                                            <i class="fa-solid fa-cloud-arrow-up mr-1.5 text-gold-600"></i>เลือกไฟล์เอกสาร
+                                        </button>
+                                    </div>
+                                    <div id="transcript-selected-info" class="hidden mt-3 text-xs font-medium text-emerald-700 bg-emerald-50 border border-emerald-200 py-1.5 px-3 rounded-lg"></div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Section 5: ยืนยันความถูกต้อง -->
+                        <div class="pt-4 border-t border-slate-200">
+                            <label class="flex items-start gap-3 cursor-pointer p-4 rounded-2xl bg-slate-50 border border-slate-200 hover:bg-slate-100/70 transition-colors">
+                                <input type="checkbox" id="confirmCheck" required class="mt-1 w-5 h-5 rounded text-navy-900 focus:ring-navy-800 border-slate-300 cursor-pointer">
+                                <span class="text-xs sm:text-sm text-slate-700 leading-relaxed">
+                                    ข้าพเจ้าขอรับรองว่าข้อมูลทั้งหมดที่กรอกในใบสมัครนี้เป็นความจริงทุกประการ หากตรวจสอบพบภายหลังว่าข้อมูลหรือเอกสารหลักฐานเป็นเท็จ ข้าพเจ้ายินยอมให้วิทยาลัยเทคนิคสุรินทร์ตัดสิทธิ์การเข้าศึกษาทันทีโดยไม่มีเงื่อนไข
+                                </span>
+                            </label>
+                        </div>
+
+                        <!-- Error Alert Box -->
+                        <div id="form-error-box" class="hidden p-4 rounded-xl bg-red-50 border border-red-200 text-red-700 text-sm flex items-start gap-3">
+                            <i class="fa-solid fa-triangle-exclamation mt-0.5 text-red-600"></i>
+                            <div id="form-error-msg">กรุณากรอกข้อมูลให้ครบถ้วน</div>
+                        </div>
+
+                        <!-- Submit Button -->
+                        <div class="flex flex-col sm:flex-row items-center justify-end gap-4 pt-2">
+                            <button type="button" onclick="fillDemoData()" class="w-full sm:w-auto px-5 py-3.5 rounded-xl border border-slate-300 text-slate-600 hover:bg-slate-100 text-sm font-medium transition-all">
+                                <i class="fa-solid fa-wand-magic-sparkles mr-1.5 text-gold-600"></i>กรอกข้อมูลจำลอง (ทดสอบ)
+                            </button>
+                            <button type="submit" class="w-full sm:w-auto px-8 py-4 rounded-xl bg-gradient-to-r from-navy-900 to-navy-800 hover:from-navy-800 hover:to-navy-700 text-white font-bold text-base shadow-lg shadow-navy-900/20 flex items-center justify-center gap-2.5 transition-all">
+                                <i class="fa-solid fa-paper-plane text-gold-400"></i>
+                                <span>ส่งใบสมัครและออกรหัสประจำตัว</span>
+                            </button>
+                        </div>
+                    </form>
+                </div>
+            </div>
+
+            <!-- VIEW 2: CHECK STATUS & APPLICATION SLIP -->
+            <div id="view-status" class="hidden">
+                <!-- Search Box (Hidden when printing) -->
+                <div class="bg-white rounded-3xl shadow-lg border border-slate-200 p-6 sm:p-8 mb-8 no-print">
+                    <div class="text-center max-w-xl mx-auto">
+                        <div class="w-12 h-12 rounded-2xl bg-navy-100 text-navy-900 flex items-center justify-center text-xl mx-auto mb-3">
+                            <i class="fa-solid fa-id-card-clip"></i>
+                        </div>
+                        <h3 class="text-xl sm:text-2xl font-bold text-navy-900">ตรวจสอบสถานะการสมัคร / พิมพ์ใบสมัคร</h3>
+                        <p class="text-xs sm:text-sm text-slate-600 mt-1 mb-6">
+                            กรอกเลขประจำตัวประชาชน 13 หลักของผู้สมัคร เพื่อเรียกดูใบสมัครและตรวจสอบสถานะ
+                        </p>
+
+                        <form onsubmit="searchApplication(event)" class="flex flex-col sm:flex-row gap-3">
+                            <input type="text" id="search-nid" maxlength="13" inputmode="numeric" placeholder="กรอกเลขบัตรประชาชน 13 หลัก..." class="flex-1 rounded-xl border border-slate-300 px-4 py-3.5 text-center sm:text-left font-mono text-base tracking-wider focus:border-navy-800 focus:ring-2 focus:ring-navy-800/20 outline-none">
+                            <button type="submit" class="px-6 py-3.5 rounded-xl bg-navy-900 hover:bg-navy-800 text-white font-bold text-sm sm:text-base transition-all flex items-center justify-center gap-2 shadow">
+                                <i class="fa-solid fa-magnifying-glass text-gold-400"></i>
+                                <span>ค้นหาข้อมูล</span>
+                            </button>
+                        </form>
+
+                        <!-- Quick Test Helper -->
+                        <div id="recent-nid-hint" class="mt-4 text-xs text-slate-500">
+                            หรือทดลองค้นหาด้วยเลขตัวอย่าง: <button type="button" onclick="quickSearchDemo('1329900123456')" class="text-navy-800 font-mono font-bold underline hover:text-gold-600">1329900123456</button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Not Found Alert -->
+                <div id="search-not-found" class="hidden bg-red-50 border border-red-200 rounded-2xl p-6 text-center max-w-xl mx-auto mb-8 no-print">
+                    <i class="fa-solid fa-circle-xmark text-3xl text-red-500 mb-2"></i>
+                    <h4 class="font-bold text-red-900">ไม่พบข้อมูลการสมัครในระบบ</h4>
+                    <p class="text-xs sm:text-sm text-red-700 mt-1">กรุณาตรวจสอบเลขประจำตัวประชาชน 13 หลักอีกครั้ง หรือทำการสมัครเรียนใหม่</p>
+                </div>
+
+                <!-- APPLICATION SLIP RESULT (Printable) -->
+                <div id="slip-container" class="hidden">
+                    <!-- Action Toolbar -->
+                    <div class="flex flex-wrap items-center justify-between gap-3 bg-emerald-50 border border-emerald-200 rounded-2xl p-4 mb-6 no-print">
+                        <div class="flex items-center gap-3">
+                            <div class="w-10 h-10 rounded-full bg-emerald-600 text-white flex items-center justify-center text-lg shrink-0">
+                                <i class="fa-solid fa-check"></i>
+                            </div>
+                            <div>
+                                <h4 class="font-bold text-emerald-900 text-sm sm:text-base">บันทึกข้อมูลการสมัครเรียบร้อยแล้ว!</h4>
+                                <p class="text-xs text-emerald-700">สามารถพิมพ์ใบสมัครหรือบันทึกเป็น PDF เพื่อใช้เป็นหลักฐานในวันรายงานตัว</p>
+                            </div>
+                        </div>
+                        <div class="flex items-center gap-2 w-full sm:w-auto justify-end">
+                            <button onclick="window.print()" class="px-4 py-2.5 rounded-xl bg-navy-900 hover:bg-navy-800 text-white text-xs sm:text-sm font-semibold flex items-center gap-2 shadow transition-all">
+                                <i class="fa-solid fa-print text-gold-400"></i>
+                                <span>พิมพ์ใบสมัคร / บันทึก PDF</span>
+                            </button>
+                        </div>
+                    </div>
+
+                    <!-- Official Slip Document -->
+                    <div id="printable-slip" class="bg-white rounded-3xl shadow-xl border-2 border-navy-900 p-6 sm:p-10 font-sarabun relative overflow-hidden">
+                        <!-- Watermark -->
+                        <div class="absolute inset-0 flex items-center justify-center opacity-[0.03] pointer-events-none select-none">
+                            <i class="fa-solid fa-gear text-[300px] text-navy-900"></i>
+                        </div>
+
+                        <!-- Slip Header -->
+                        <div class="flex flex-col sm:flex-row justify-between items-start sm:items-center pb-6 border-b-2 border-navy-900 gap-4">
+                            <div class="flex items-center gap-4">
+                                <div class="w-16 h-16 rounded-2xl bg-navy-900 text-gold-400 flex items-center justify-center text-3xl border-2 border-gold-500 shrink-0">
+                                    <i class="fa-solid fa-gear"></i>
+                                </div>
+                                <div>
+                                    <h2 class="text-xl sm:text-2xl font-bold text-navy-900 font-sans">ใบสมัครเข้าศึกษาต่อ รอบโควตา ประจำปีการศึกษา 2570</h2>
+                                    <p class="text-sm sm:text-base font-semibold text-slate-700">วิทยาลัยเทคนิคสุรินทร์ • สำนักงานคณะกรรมการการอาชีวศึกษา</p>
+                                    <p class="text-xs text-slate-500">ระดับประกาศนียบัตรวิชาชีพ (ปวช.) ประเภทนักเรียนโควตา</p>
+                                </div>
+                            </div>
+
+                            <!-- Photo Box on Slip -->
+                            <div class="flex items-center gap-4 self-end sm:self-center">
+                                <div class="text-right">
+                                    <div class="text-xs text-slate-500 font-sans">รหัสประจำตัวผู้สมัคร</div>
+                                    <div id="slip-app-id" class="text-lg sm:text-xl font-bold font-mono text-navy-900 bg-gold-100 border border-gold-400 px-3 py-1 rounded-lg">
+                                        STC70-0000
+                                    </div>
+                                    <div class="mt-1.5">
+                                        <span class="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full text-xs font-bold bg-emerald-100 text-emerald-800 border border-emerald-300 font-sans">
+                                            <span class="w-1.5 h-1.5 rounded-full bg-emerald-600"></span>
+                                            สถานะ: ได้รับข้อมูลการสมัครแล้ว
+                                        </span>
+                                    </div>
+                                </div>
+                                <div id="slip-photo-frame" class="w-20 h-24 rounded-lg border-2 border-slate-300 bg-slate-100 flex flex-col items-center justify-center text-slate-400 overflow-hidden shrink-0">
+                                    <i class="fa-solid fa-user text-2xl"></i>
+                                    <span class="text-[9px] mt-1">รูปถ่าย 1 นิ้ว</span>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Slip Details Grid -->
+                        <div class="py-6 space-y-6 text-sm sm:text-base">
+                            <!-- Personal Info -->
+                            <div>
+                                <h4 class="font-bold text-navy-900 bg-slate-100 px-3 py-1.5 rounded-lg mb-3 font-sans text-sm border-l-4 border-navy-900">
+                                    1. ข้อมูลส่วนตัวผู้สมัคร
+                                </h4>
+                                <div class="grid grid-cols-1 sm:grid-cols-2 gap-y-2.5 gap-x-6 px-2">
+                                    <div><span class="text-slate-500">ชื่อ - นามสกุล:</span> <strong id="slip-fullname" class="text-slate-900">-</strong></div>
+                                    <div><span class="text-slate-500">เลขประจำตัวประชาชน:</span> <strong id="slip-nid" class="font-mono text-slate-900">-</strong></div>
+                                    <div><span class="text-slate-500">วัน/เดือน/ปีเกิด:</span> <strong id="slip-dob" class="text-slate-900">-</strong></div>
+                                    <div><span class="text-slate-500">เบอร์โทรศัพท์ติดต่อ:</span> <strong id="slip-phone" class="font-mono text-slate-900">-</strong></div>
+                                </div>
+                            </div>
+
+                            <!-- Education Info -->
+                            <div>
+                                <h4 class="font-bold text-navy-900 bg-slate-100 px-3 py-1.5 rounded-lg mb-3 font-sans text-sm border-l-4 border-navy-900">
+                                    2. ข้อมูลการศึกษาเดิม
+                                </h4>
+                                <div class="grid grid-cols-1 sm:grid-cols-3 gap-y-2.5 gap-x-6 px-2">
+                                    <div class="sm:col-span-2"><span class="text-slate-500">สถานศึกษาเดิม:</span> <strong id="slip-school" class="text-slate-900">-</strong></div>
+                                    <div><span class="text-slate-500">เกรดเฉลี่ยสะสม (GPAX):</span> <strong id="slip-gpax" class="font-mono text-navy-900 text-lg">-</strong></div>
+                                </div>
+                            </div>
+
+                            <!-- Selected Majors -->
+                            <div>
+                                <h4 class="font-bold text-navy-900 bg-slate-100 px-3 py-1.5 rounded-lg mb-3 font-sans text-sm border-l-4 border-gold-500">
+                                    3. สาขาวิชาที่เลือกสมัคร (ระดับ ปวช.)
+                                </h4>
+                                <div class="space-y-2 px-2">
+                                    <div class="p-3 rounded-xl bg-navy-50 border border-navy-200 flex items-center justify-between">
+                                        <div>
+                                            <span class="text-xs font-bold bg-navy-900 text-gold-400 px-2 py-0.5 rounded mr-2 font-sans">อันดับที่ 1</span>
+                                            <strong id="slip-major1" class="text-navy-950">-</strong>
+                                        </div>
+                                        <span class="text-xs text-slate-500 hidden sm:inline">สาขาหลัก</span>
+                                    </div>
+                                    <div class="p-3 rounded-xl bg-slate-50 border border-slate-200 flex items-center justify-between">
+                                        <div>
+                                            <span class="text-xs font-bold bg-slate-600 text-white px-2 py-0.5 rounded mr-2 font-sans">อันดับที่ 2</span>
+                                            <strong id="slip-major2" class="text-slate-800">-</strong>
+                                        </div>
+                                        <span class="text-xs text-slate-500 hidden sm:inline">สาขาสำรอง</span>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <!-- Attached Documents -->
+                            <div>
+                                <h4 class="font-bold text-navy-900 bg-slate-100 px-3 py-1.5 rounded-lg mb-3 font-sans text-sm border-l-4 border-navy-900">
+                                    4. เอกสารประกอบการสมัครที่แนบในระบบ
+                                </h4>
+                                <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 px-2 text-xs sm:text-sm">
+                                    <div class="flex items-center gap-2 text-emerald-700">
+                                        <i class="fa-solid fa-circle-check"></i>
+                                        <span>รูปถ่ายหน้าตรง: <strong id="slip-photo-name" class="text-slate-700">-</strong></span>
+                                    </div>
+                                    <div class="flex items-center gap-2 text-emerald-700">
+                                        <i class="fa-solid fa-circle-check"></i>
+                                        <span>ใบรับรองผลการเรียน (ปพ.1): <strong id="slip-transcript-name" class="text-slate-700">-</strong></span>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Slip Footer & Signatures -->
+                        <div class="pt-6 border-t border-slate-300 flex flex-col sm:flex-row justify-between items-start sm:items-end gap-6 text-xs text-slate-600">
+                            <div>
+                                <p class="font-bold text-navy-900">หมายเหตุสำหรับผู้สมัคร:</p>
+                                <p>1. กรุณาพิมพ์ใบสมัครฉบับนี้เพื่อนำมาแสดงในวันสอบสัมภาษณ์ (30 มกราคม 2570)</p>
+                                <p>2. เตรียมสำเนาบัตรประชาชน และใบ ปพ.1 ฉบับจริงมาแสดงต่อคณะกรรมการ</p>
+                                <p class="mt-2 text-slate-400">วันที่ทำรายการ: <span id="slip-timestamp">-</span></p>
+                            </div>
+                            <div class="text-center self-center sm:self-end min-w-[200px]">
+                                <div class="border-b border-dotted border-slate-400 h-8 mb-1"></div>
+                                <p>( <span id="slip-sign-name">........................................</span> )</p>
+                                <p class="font-semibold text-slate-700">ลายมือชื่อผู้สมัคร</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
         </div>
-      `).join('');
-    }
+    </section>
 
-    function filterMajor(type) {
-      document.querySelectorAll('.filter-btn').forEach(btn => {
-        btn.className = 'filter-btn bg-white border border-slate-300 text-slate-700 px-4 py-1.5 rounded-lg';
-      });
-      event.target.className = 'filter-btn bg-blue-950 text-white px-4 py-1.5 rounded-lg';
-      renderMajors(type);
-    }
+    <!-- Footer -->
+    <footer class="bg-navy-950 text-slate-300 py-10 border-t-4 border-gold-500 no-print">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-8 pb-8 border-b border-navy-800">
+                <div>
+                    <div class="flex items-center gap-3 mb-3">
+                        <div class="w-9 h-9 rounded-lg bg-gold-500 text-navy-950 flex items-center justify-center font-bold">
+                            <i class="fa-solid fa-gear"></i>
+                        </div>
+                        <span class="font-bold text-white text-lg">วิทยาลัยเทคนิคสุรินทร์</span>
+                    </div>
+                    <p class="text-xs text-slate-400 leading-relaxed">
+                        เลขที่ 191 ถนนเทศบาล 1 ตำบลในเมือง อำเภอเมืองสุรินทร์ จังหวัดสุรินทร์ 32000<br>
+                        สังกัดสำนักงานคณะกรรมการการอาชีวศึกษา กระทรวงศึกษาธิการ
+                    </p>
+                </div>
+                <div>
+                    <h4 class="font-bold text-white text-sm mb-3">ติดต่อสอบถามงานทะเบียนและวัดผล</h4>
+                    <ul class="text-xs text-slate-400 space-y-2">
+                        <li><i class="fa-solid fa-phone text-gold-400 mr-2"></i>โทรศัพท์: 044-511-125 ต่อ 104</li>
+                        <li><i class="fa-solid fa-envelope text-gold-400 mr-2"></i>อีเมล: admission@surintech.ac.th</li>
+                        <li><i class="fa-solid fa-clock text-gold-400 mr-2"></i>เวลาทำการ: จันทร์ - ศุกร์ 08.30 - 16.30 น.</li>
+                    </ul>
+                </div>
+                <div>
+                    <h4 class="font-bold text-white text-sm mb-3">ลิงก์ด่วน</h4>
+                    <ul class="text-xs text-slate-400 space-y-2">
+                        <li><a href="#timeline" class="hover:text-gold-400 transition-colors">กำหนดการรับสมัคร 2570</a></li>
+                        <li><a href="#majors" class="hover:text-gold-400 transition-colors">หลักสูตรและสาขาวิชา ปวช.</a></li>
+                        <li><button onclick="switchTab('apply')" class="hover:text-gold-400 transition-colors">แบบฟอร์มสมัครเรียนออนไลน์</button></li>
+                        <li><button onclick="goToCheckStatus()" class="hover:text-gold-400 transition-colors">ตรวจสอบสถานะผู้สมัคร</button></li>
+                    </ul>
+                </div>
+            </div>
+            <div class="pt-6 text-center text-xs text-slate-500">
+                &copy; 2569-2570 งานศูนย์ข้อมูลสารสนเทศและงานทะเบียน วิทยาลัยเทคนิคสุรินทร์ (Surin Technical College). สงวนลิขสิทธิ์.
+            </div>
+        </div>
+    </footer>
 
-    renderMajors('all');
-  </script>
+    <!-- JavaScript Application Logic -->
+    <script>
+        // 1. ข้อมูลสาขาวิชาที่เปิดรับสมัคร (ระดับ ปวช.)
+        const majorsData = [
+            {
+                id: 'IND-01',
+                code: '20101',
+                name: 'สาขาวิชาช่างยนต์',
+                category: 'industrial',
+                categoryName: 'ประเภทวิชาอุตสาหกรรม',
+                quota: 60,
+                icon: 'fa-car-battery',
+                desc: 'เรียนรู้เทคโนโลยียานยนต์สมัยใหม่ ระบบเครื่องยนต์ ระบบส่งกำลัง และยานยนต์ไฟฟ้า (EV)'
+            },
+            {
+                id: 'IND-02',
+                code: '20102',
+                name: 'สาขาวิชาช่างกลโรงงาน',
+                category: 'industrial',
+                categoryName: 'ประเภทวิชาอุตสาหกรรม',
+                quota: 40,
+                icon: 'fa-gears',
+                desc: 'ปฏิบัติงานเครื่องมือกลพื้นฐาน เครื่องจักรกล CNC และการออกแบบชิ้นส่วนอุตสาหกรรม'
+            },
+            {
+                id: 'IND-03',
+                code: '20103',
+                name: 'สาขาวิชาช่างเชื่อมโลหะ',
+                category: 'industrial',
+                categoryName: 'ประเภทวิชาอุตสาหกรรม',
+                quota: 40,
+                icon: 'fa-fire-burner',
+                desc: 'เทคนิคการเชื่อมประกอบโครงสร้างโลหะ งานตรวจสอบแนวเชื่อมมาตรฐานสากล'
+            },
+            {
+                id: 'IND-04',
+                code: '20104',
+                name: 'สาขาวิชาช่างไฟฟ้ากำลัง',
+                category: 'industrial',
+                categoryName: 'ประเภทวิชาอุตสาหกรรม',
+                quota: 60,
+                icon: 'fa-bolt',
+                desc: 'การติดตั้งระบบไฟฟ้าในอาคารและโรงงาน ระบบควบคุมมอเตอร์ และพลังงานทดแทนโซลาร์เซลล์'
+            },
+            {
+                id: 'IND-05',
+                code: '20105',
+                name: 'สาขาวิชาช่างอิเล็กทรอนิกส์',
+                category: 'industrial',
+                categoryName: 'ประเภทวิชาอุตสาหกรรม',
+                quota: 40,
+                icon: 'fa-microchip',
+                desc: 'วงจรอิเล็กทรอนิกส์ ระบบไมโครคอนโทรลเลอร์ IoT หุ่นยนต์เบื้องต้น และระบบสื่อสาร'
+            },
+            {
+                id: 'IND-06',
+                code: '20106',
+                name: 'สาขาวิชาช่างก่อสร้าง',
+                category: 'industrial',
+                categoryName: 'ประเภทวิชาอุตสาหกรรม',
+                quota: 40,
+                icon: 'fa-trowel-bricks',
+                desc: 'การเขียนแบบก่อสร้าง งานสำรวจ ประมาณราคา และควบคุมงานก่อสร้างอาคารโยธา'
+            },
+            {
+                id: 'IND-07',
+                code: '20127',
+                name: 'สาขาวิชาเมคคาทรอนิกส์และหุ่นยนต์',
+                category: 'industrial',
+                categoryName: 'ประเภทวิชาอุตสาหกรรม',
+                quota: 40,
+                icon: 'fa-robot',
+                desc: 'บูรณาการเครื่องกล อิเล็กทรอนิกส์ และคอมพิวเตอร์ ควบคุมระบบอัตโนมัติในโรงงาน 4.0'
+            },
+            {
+                id: 'TECH-01',
+                code: '20204',
+                name: 'สาขาวิชาคอมพิวเตอร์ธุรกิจ / เทคโนโลยีธุรกิจดิจิทัล',
+                category: 'tech',
+                categoryName: 'ประเภทวิชาพาณิชยกรรม',
+                quota: 50,
+                icon: 'fa-laptop-code',
+                desc: 'การประยุกต์ใช้ซอฟต์แวร์ธุรกิจ การตลาดดิจิทัล อีคอมเมิร์ซ และการจัดการฐานข้อมูล'
+            },
+            {
+                id: 'TECH-02',
+                code: '20901',
+                name: 'สาขาวิชาเทคโนโลยีสารสนเทศ (IT)',
+                category: 'tech',
+                categoryName: 'ประเภทวิชาเทคโนโลยีสารสนเทศฯ',
+                quota: 50,
+                icon: 'fa-network-wired',
+                desc: 'การเขียนโปรแกรม พัฒนาเว็บไซต์และแอปพลิเคชัน ระบบเครือข่ายคอมพิวเตอร์และความปลอดภัย'
+            }
+        ];
+
+        // 2. ข้อมูลจำลองเริ่มต้นใน LocalStorage (เพื่อให้ทดสอบค้นหาได้ทันที)
+        const STORAGE_KEY = 'stc_quota_2570_applications';
+        const defaultDemoRecord = {
+            appId: 'STC70-1001',
+            prefix: 'นาย',
+            firstName: 'ธนกฤต',
+            lastName: 'สุรินทร์ภักดี',
+            nationalId: '1329900123456',
+            dob: '2011-05-14',
+            phone: '0891234567',
+            schoolName: 'โรงเรียนสุรวิทยาคาร',
+            schoolProvince: 'สุรินทร์',
+            gpax: '3.48',
+            major1: 'สาขาวิชาเทคโนโลยีสารสนเทศ (IT)',
+            major2: 'สาขาวิชาช่างอิเล็กทรอนิกส์',
+            photoName: 'profile_thanakrit.jpg',
+            photoDataUrl: null,
+            transcriptName: 'porpor1_m3.pdf',
+            timestamp: '10 พฤศจิกายน 2569 เวลา 10:30 น.'
+        };
+
+        // ฟังก์ชันจัดการ LocalStorage
+        function getApplications() {
+            try {
+                const raw = localStorage.getItem(STORAGE_KEY);
+                let list = raw ? JSON.parse(raw) : [];
+                // ตรวจสอบว่ามีข้อมูลตัวอย่างหรือยัง ถ้าไม่มีให้ใส่ไว้
+                if (!list.some(item => item.nationalId === defaultDemoRecord.nationalId)) {
+                    list.push(defaultDemoRecord);
+                    localStorage.setItem(STORAGE_KEY, JSON.stringify(list));
+                }
+                return list;
+            } catch (e) {
+                console.error('Storage error:', e);
+                return [defaultDemoRecord];
+            }
+        }
+
+        function saveApplication(record) {
+            const list = getApplications();
+            // อัปเดตถ้ามีเลขบัตรประชาชนเดิม หรือเพิ่มใหม่
+            const existingIndex = list.findIndex(item => item.nationalId === record.nationalId);
+            if (existingIndex > -1) {
+                list[existingIndex] = record;
+            } else {
+                list.push(record);
+            }
+            localStorage.setItem(STORAGE_KEY, JSON.stringify(list));
+        }
+
+        // 3. แสดงผลการ์ดสาขาวิชา และเติมตัวเลือกใน Dropdown
+        function renderMajors(filter = 'all') {
+            const grid = document.getElementById('majors-grid');
+            grid.innerHTML = '';
+
+            const filtered = filter === 'all' 
+                ? majorsData 
+                : majorsData.filter(m => m.category === filter);
+
+            filtered.forEach(major => {
+                const isIndustrial = major.category === 'industrial';
+                const badgeColor = isIndustrial 
+                    ? 'bg-amber-100 text-amber-900 border-amber-200' 
+                    : 'bg-blue-100 text-blue-900 border-blue-200';
+                const iconBg = isIndustrial
+                    ? 'bg-navy-900 text-gold-400'
+                    : 'bg-blue-900 text-white';
+
+                const card = document.createElement('div');
+                card.className = 'bg-white rounded-2xl p-6 border border-slate-200 shadow-sm hover:shadow-md hover:border-navy-300 transition-all flex flex-col justify-between';
+                card.innerHTML = `
+                    <div>
+                        <div class="flex items-start justify-between gap-3 mb-4">
+                            <div class="w-12 h-12 rounded-xl ${iconBg} flex items-center justify-center text-xl shadow-sm shrink-0">
+                                <i class="fa-solid ${major.icon}"></i>
+                            </div>
+                            <span class="text-[11px] font-semibold px-2.5 py-1 rounded-full border ${badgeColor}">
+                                ${major.categoryName}
+                            </span>
+                        </div>
+                        <div class="text-xs font-mono text-slate-400 mb-0.5">รหัสสาขา ${major.code}</div>
+                        <h4 class="text-lg font-bold text-navy-900 mb-2">${major.name}</h4>
+                        <p class="text-xs sm:text-sm text-slate-600 leading-relaxed mb-4">
+                            ${major.desc}
+                        </p>
+                    </div>
+                    <div class="pt-4 border-t border-slate-100 flex items-center justify-between">
+                        <div class="text-xs text-slate-600">
+                            รับโควตา: <strong class="text-navy-900 text-sm">${major.quota}</strong> คน
+                        </div>
+                        <button type="button" onclick="selectMajorAndApply('${major.name}')" class="text-xs font-bold text-navy-900 hover:text-gold-600 flex items-center gap-1 transition-colors">
+                            <span>เลือกสมัครสาขานี้</span>
+                            <i class="fa-solid fa-arrow-right"></i>
+                        </button>
+                    </div>
+                `;
+                grid.appendChild(card);
+            });
+        }
+
+        function filterMajors(category) {
+            // อัปเดตสไตล์ปุ่ม Filter
+            document.querySelectorAll('.major-filter-btn').forEach(btn => {
+                btn.classList.remove('bg-navy-900', 'text-white', 'shadow-sm');
+                btn.classList.add('bg-white', 'text-slate-700', 'border', 'border-slate-200');
+            });
+            const activeBtn = document.getElementById(`filter-${category}`);
+            activeBtn.classList.remove('bg-white', 'text-slate-700', 'border', 'border-slate-200');
+            activeBtn.classList.add('bg-navy-900', 'text-white', 'shadow-sm');
+
+            renderMajors(category);
+        }
+
+        function populateMajorDropdowns() {
+            const select1 = document.getElementById('major1');
+            const select2 = document.getElementById('major2');
+
+            majorsData.forEach(m => {
+                const opt1 = new Option(`${m.name} (${m.categoryName})`, m.name);
+                const opt2 = new Option(`${m.name} (${m.categoryName})`, m.name);
+                select1.add(opt1);
+                select2.add(opt2);
+            });
+        }
+
+        function selectMajorAndApply(majorName) {
+            switchTab('apply');
+            const select1 = document.getElementById('major1');
+            select1.value = majorName;
+            document.getElementById('apply-section').scrollIntoView({ behavior: 'smooth' });
+        }
+
+        // 4. ระบบสลับแท็บ (สมัครเรียน / ตรวจสอบสถานะ)
+        function switchTab(tab) {
+            const viewApply = document.getElementById('view-apply');
+            const viewStatus = document.getElementById('view-status');
+            const btnApply = document.getElementById('tab-btn-apply');
+            const btnStatus = document.getElementById('tab-btn-status');
+
+            if (tab === 'apply') {
+                viewApply.classList.remove('hidden');
+                viewStatus.classList.add('hidden');
+                btnApply.className = 'flex-1 py-3 px-4 rounded-xl text-sm sm:text-base font-bold transition-all flex items-center justify-center gap-2 bg-navy-900 text-white shadow';
+                btnStatus.className = 'flex-1 py-3 px-4 rounded-xl text-sm sm:text-base font-bold transition-all flex items-center justify-center gap-2 text-slate-600 hover:text-navy-900';
+            } else {
+                viewApply.classList.add('hidden');
+                viewStatus.classList.remove('hidden');
+                btnStatus.className = 'flex-1 py-3 px-4 rounded-xl text-sm sm:text-base font-bold transition-all flex items-center justify-center gap-2 bg-navy-900 text-white shadow';
+                btnApply.className = 'flex-1 py-3 px-4 rounded-xl text-sm sm:text-base font-bold transition-all flex items-center justify-center gap-2 text-slate-600 hover:text-navy-900';
+            }
+        }
+
+        function goToCheckStatus() {
+            switchTab('status');
+            document.getElementById('apply-section').scrollIntoView({ behavior: 'smooth' });
+        }
+
+        // 5. จัดการการอัปโหลดเอกสารและพรีวิว
+        let uploadedPhotoDataUrl = null;
+        let uploadedPhotoName = '';
+        let uploadedTranscriptName = '';
+
+        function handleFilePreview(input, type) {
+            const file = input.files[0];
+            if (!file) return;
+
+            if (type === 'photo') {
+                uploadedPhotoName = file.name;
+                const infoBox = document.getElementById('photo-selected-info');
+                infoBox.innerHTML = `<i class="fa-solid fa-circle-check mr-1"></i> แนบไฟล์แล้ว: ${file.name}`;
+                infoBox.classList.remove('hidden');
+
+                // อ่านไฟล์ภาพเพื่อแสดงตัวอย่างในใบสมัคร
+                const reader = new FileReader();
+                reader.onload = function(e) {
+                    uploadedPhotoDataUrl = e.target.result;
+                };
+                reader.readAsDataURL(file);
+            } else if (type === 'transcript') {
+                uploadedTranscriptName = file.name;
+                const infoBox = document.getElementById('transcript-selected-info');
+                infoBox.innerHTML = `<i class="fa-solid fa-circle-check mr-1"></i> แนบไฟล์แล้ว: ${file.name}`;
+                infoBox.classList.remove('hidden');
+            }
+        }
+
+        // 6. กรอกข้อมูลจำลองอัตโนมัติเพื่อความสะดวกในการทดสอบ
+        function fillDemoData() {
+            document.getElementById('prefix').value = 'นางสาว';
+            document.getElementById('firstName').value = 'พิมพ์ชนก';
+            document.getElementById('lastName').value = 'เจริญสุข';
+            document.getElementById('nationalId').value = '1329900987654';
+            document.getElementById('dob').value = '2011-08-22';
+            document.getElementById('phone').value = '0812345678';
+            document.getElementById('schoolName').value = 'โรงเรียนสิรินธร';
+            document.getElementById('schoolProvince').value = 'สุรินทร์';
+            document.getElementById('gpax').value = '3.65';
+            document.getElementById('major1').value = 'สาขาวิชาคอมพิวเตอร์ธุรกิจ / เทคโนโลยีธุรกิจดิจิทัล';
+            document.getElementById('major2').value = 'สาขาวิชาเทคโนโลยีสารสนเทศ (IT)';
+            
+            // จำลองการแนบไฟล์
+            uploadedPhotoName = 'student_photo_pimchanok.jpg';
+            uploadedTranscriptName = 'transcript_m3_5term.pdf';
+            
+            const photoInfo = document.getElementById('photo-selected-info');
+            photoInfo.innerHTML = `<i class="fa-solid fa-circle-check mr-1"></i> แนบไฟล์จำลอง: ${uploadedPhotoName}`;
+            photoInfo.classList.remove('hidden');
+
+            const transInfo = document.getElementById('transcript-selected-info');
+            transInfo.innerHTML = `<i class="fa-solid fa-circle-check mr-1"></i> แนบไฟล์จำลอง: ${uploadedTranscriptName}`;
+            transInfo.classList.remove('hidden');
+
+            document.getElementById('confirmCheck').checked = true;
+            document.getElementById('form-error-box').classList.add('hidden');
+        }
+
+        // 7. ตรวจสอบและส่งฟอร์มสมัคร
+        document.getElementById('quota-form').addEventListener('submit', function(e) {
+            e.preventDefault();
+            const errorBox = document.getElementById('form-error-box');
+            const errorMsg = document.getElementById('form-error-msg');
+
+            const prefix = document.getElementById('prefix').value.trim();
+            const firstName = document.getElementById('firstName').value.trim();
+            const lastName = document.getElementById('lastName').value.trim();
+            const nationalId = document.getElementById('nationalId').value.trim();
+            const dob = document.getElementById('dob').value;
+            const phone = document.getElementById('phone').value.trim();
+            const schoolName = document.getElementById('schoolName').value.trim();
+            const schoolProvince = document.getElementById('schoolProvince').value;
+            const gpax = parseFloat(document.getElementById('gpax').value);
+            const major1 = document.getElementById('major1').value;
+            const major2 = document.getElementById('major2').value;
+            const confirmCheck = document.getElementById('confirmCheck').checked;
+
+            // Validation
+            if (!prefix || !firstName || !lastName) {
+                showFormError('กรุณากรอกคำนำหน้า ชื่อ และนามสกุลให้ครบถ้วน');
+                return;
+            }
+            if (!/^\d{13}$/.test(nationalId)) {
+                showFormError('กรุณากรอกเลขประจำตัวประชาชนเป็นตัวเลข 13 หลักให้ถูกต้อง');
+                return;
+            }
+            if (!dob) {
+                showFormError('กรุณาระบุวัน/เดือน/ปีเกิด');
+                return;
+            }
+            if (!/^0\d{8,9}$/.test(phone)) {
+                showFormError('กรุณากรอกเบอร์โทรศัพท์ที่ติดต่อได้ให้ถูกต้อง (9-10 หลัก)');
+                return;
+            }
+            if (!schoolName) {
+                showFormError('กรุณากรอกชื่อโรงเรียนเดิม');
+                return;
+            }
+            if (isNaN(gpax) || gpax < 2.00 || gpax > 4.00) {
+                showFormError('เกรดเฉลี่ยสะสม (GPAX) ต้องอยู่ระหว่าง 2.00 ถึง 4.00');
+                return;
+            }
+            if (!major1 || !major2) {
+                showFormError('กรุณาเลือกสาขาวิชาทั้งอันดับที่ 1 และอันดับที่ 2');
+                return;
+            }
+            if (major1 === major2) {
+                showFormError('สาขาวิชาอันดับที่ 1 และอันดับที่ 2 ต้องไม่ซ้ำกัน');
+                return;
+            }
+            if (!uploadedPhotoName || !uploadedTranscriptName) {
+                showFormError('กรุณาอัปโหลดรูปถ่ายหน้าตรง และใบรับรองผลการเรียน (ปพ.1) ให้ครบทั้ง 2 รายการ');
+                return;
+            }
+            if (!confirmCheck) {
+                showFormError('กรุณาทำเครื่องหมายถูกเพื่อยืนยันความถูกต้องของข้อมูล');
+                return;
+            }
+
+            errorBox.classList.add('hidden');
+
+            // สร้างรหัสประจำตัวผู้สมัครสุ่ม 4 หลัก
+            const randomNum = Math.floor(1000 + Math.random() * 9000);
+            const appId = `STC70-${randomNum}`;
+
+            // จัดรูปแบบวันที่ปัจจุบันเป็นภาษาไทย
+            const now = new Date();
+            const thaiDate = now.toLocaleDateString('th-TH', {
+                year: 'numeric', month: 'long', day: 'numeric',
+                hour: '2-digit', minute: '2-digit'
+            }) + ' น.';
+
+            const applicationRecord = {
+                appId,
+                prefix,
+                firstName,
+                lastName,
+                nationalId,
+                dob,
+                phone,
+                schoolName,
+                schoolProvince,
+                gpax: gpax.toFixed(2),
+                major1,
+                major2,
+                photoName: uploadedPhotoName,
+                photoDataUrl: uploadedPhotoDataUrl,
+                transcriptName: uploadedTranscriptName,
+                timestamp: thaiDate
+            };
+
+            // บันทึกลง LocalStorage
+            saveApplication(applicationRecord);
+
+            // สลับไปหน้าแสดงใบสมัครทันที
+            switchTab('status');
+            document.getElementById('search-nid').value = nationalId;
+            renderApplicationSlip(applicationRecord);
+            document.getElementById('apply-section').scrollIntoView({ behavior: 'smooth' });
+        });
+
+        function showFormError(msg) {
+            const errorBox = document.getElementById('form-error-box');
+            const errorMsg = document.getElementById('form-error-msg');
+            errorMsg.textContent = msg;
+            errorBox.classList.remove('hidden');
+            errorBox.scrollIntoView({ behavior: 'smooth', block: 'center' });
+        }
+
+        // 8. ค้นหาและแสดงใบสมัคร (Application Slip)
+        function searchApplication(e) {
+            if (e) e.preventDefault();
+            const nid = document.getElementById('search-nid').value.trim();
+            const apps = getApplications();
+            const found = apps.find(item => item.nationalId === nid);
+
+            const notFoundBox = document.getElementById('search-not-found');
+            const slipContainer = document.getElementById('slip-container');
+
+            if (found) {
+                notFoundBox.classList.add('hidden');
+                renderApplicationSlip(found);
+            } else {
+                slipContainer.classList.add('hidden');
+                notFoundBox.classList.remove('hidden');
+            }
+        }
+
+        function quickSearchDemo(nid) {
+            document.getElementById('search-nid').value = nid;
+            searchApplication();
+        }
+
+        function formatThaiDob(dateStr) {
+            if (!dateStr) return '-';
+            const date = new Date(dateStr);
+            if (isNaN(date)) return dateStr;
+            return date.toLocaleDateString('th-TH', {
+                year: 'numeric',
+                month: 'long',
+                day: 'numeric'
+            });
+        }
+
+        function renderApplicationSlip(data) {
+            const slipContainer = document.getElementById('slip-container');
+            const notFoundBox = document.getElementById('search-not-found');
+            
+            notFoundBox.classList.add('hidden');
+            slipContainer.classList.remove('hidden');
+
+            document.getElementById('slip-app-id').textContent = data.appId;
+            document.getElementById('slip-fullname').textContent = `${data.prefix}${data.firstName} ${data.lastName}`;
+            document.getElementById('slip-nid').textContent = data.nationalId;
+            document.getElementById('slip-dob').textContent = formatThaiDob(data.dob);
+            document.getElementById('slip-phone').textContent = data.phone;
+            document.getElementById('slip-school').textContent = `${data.schoolName} (จ.${data.schoolProvince})`;
+            document.getElementById('slip-gpax').textContent = data.gpax;
+            document.getElementById('slip-major1').textContent = data.major1;
+            document.getElementById('slip-major2').textContent = data.major2;
+            document.getElementById('slip-photo-name').textContent = data.photoName;
+            document.getElementById('slip-transcript-name').textContent = data.transcriptName;
+            document.getElementById('slip-timestamp').textContent = data.timestamp;
+            document.getElementById('slip-sign-name').textContent = `${data.prefix}${data.firstName} ${data.lastName}`;
+
+            // แสดงรูปถ่ายตัวอย่างถ้ามีการอัปโหลดจริงใน session
+            const photoFrame = document.getElementById('slip-photo-frame');
+            if (data.photoDataUrl) {
+                photoFrame.innerHTML = `<img src="${data.photoDataUrl}" alt="รูปถ่ายผู้สมัคร" class="w-full h-full object-cover">`;
+            } else {
+                photoFrame.innerHTML = `
+                    <i class="fa-solid fa-user-graduate text-2xl text-navy-800"></i>
+                    <span class="text-[9px] mt-1 text-slate-600 font-sans">แนบไฟล์แล้ว</span>
+                `;
+            }
+        }
+
+        // เริ่มต้นทำงานเมื่อโหลดหน้าเว็บ
+        document.addEventListener('DOMContentLoaded', () => {
+            getApplications(); // สร้างข้อมูลจำลองเริ่มต้น
+            renderMajors('all');
+            populateMajorDropdowns();
+        });
+    </script>
 </body>
 </html>
