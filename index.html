@@ -1,0 +1,163 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>รับสมัครนักเรียนใหม่ รอบโควตา ปีการศึกษา 2570 | วิทยาลัยเทคนิคสุรินทร์</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link href="https://fonts.googleapis.com/css2?family=Prompt:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  <style>
+    body { font-family: 'Prompt', sans-serif; }
+  </style>
+</head>
+<body class="bg-slate-50 text-slate-800 flex flex-col min-h-screen">
+
+  <!-- แถบเมนูด้านบน -->
+  <nav class="bg-blue-950 text-white shadow-md sticky top-0 z-50">
+    <div class="max-w-6xl mx-auto px-4 py-3 flex flex-wrap justify-between items-center gap-3">
+      <a href="index.html" class="flex items-center gap-3">
+        <div class="w-10 h-10 rounded-full bg-amber-400 text-blue-950 font-bold flex items-center justify-center text-sm shadow">
+          STC
+        </div>
+        <div>
+          <div class="font-bold text-base leading-tight">วิทยาลัยเทคนิคสุรินทร์</div>
+          <div class="text-xs text-amber-300">ระบบรับสมัครรอบโควตา ปีการศึกษา 2570</div>
+        </div>
+      </a>
+      <div class="flex items-center gap-2 text-sm">
+        <a href="index.html" class="px-3 py-1.5 rounded-lg bg-blue-800 text-amber-300 font-medium">หน้าแรก</a>
+        <a href="apply.html" class="px-3 py-1.5 rounded-lg hover:bg-blue-800 transition">สมัครเรียน</a>
+        <a href="status.html" class="px-3 py-1.5 rounded-lg hover:bg-blue-800 transition">ตรวจสอบสถานะ</a>
+      </div>
+    </div>
+  </nav>
+
+  <!-- ส่วนหัว (Hero Section) -->
+  <header class="bg-gradient-to-br from-blue-950 via-blue-900 to-indigo-950 text-white py-16 px-4">
+    <div class="max-w-5xl mx-auto text-center">
+      <span class="inline-block bg-amber-400/20 text-amber-300 border border-amber-400/40 px-4 py-1 rounded-full text-sm font-medium mb-4">
+        เปิดรับสมัครรอบโควตา ปีการศึกษา 2570
+      </span>
+      <h1 class="text-3xl md:text-5xl font-bold mb-4 leading-tight">
+        รับสมัครนักเรียนใหม่ ระดับ ปวช.<br>
+        <span class="text-amber-400">วิทยาลัยเทคนิคสุรินทร์</span>
+      </h1>
+      <p class="text-blue-100 text-base md:text-lg max-w-2xl mx-auto mb-8">
+        สำหรับนักเรียนชั้นมัธยมศึกษาปีที่ 3 (ม.3) หรือเทียบเท่า ประเภทโควตาพิเศษและโควตาทั่วไป สมัครออนไลน์ได้ง่ายๆ ตลอด 24 ชั่วโมง
+      </p>
+      <div class="flex flex-wrap justify-center gap-4">
+        <a href="apply.html" class="bg-amber-400 hover:bg-amber-300 text-blue-950 font-bold px-8 py-3.5 rounded-xl shadow-lg transition transform hover:-translate-y-0.5">
+          กรอกใบสมัครออนไลน์
+        </a>
+        <a href="status.html" class="bg-white/10 hover:bg-white/20 border border-white/30 text-white font-medium px-8 py-3.5 rounded-xl transition">
+          ตรวจสอบสถานะการสมัคร
+        </a>
+      </div>
+    </div>
+  </header>
+
+  <main class="max-w-6xl mx-auto px-4 py-12 flex-grow space-y-14 w-full">
+
+    <!-- กำหนดการรับสมัคร -->
+    <section>
+      <h2 class="text-2xl font-bold text-blue-950 mb-6 flex items-center gap-2">
+        <span class="w-2 h-7 bg-amber-400 rounded-full inline-block"></span>
+        กำหนดการสำคัญ
+      </h2>
+      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+        <div class="bg-white p-5 rounded-xl shadow-sm border border-slate-200">
+          <div class="text-xs font-bold text-amber-600 uppercase mb-1">ขั้นตอนที่ 1</div>
+          <div class="font-bold text-blue-950 text-lg">รับสมัครออนไลน์</div>
+          <div class="text-sm text-slate-600 mt-1">ระบุวันที่เปิด-ปิดรับสมัคร</div>
+        </div>
+        <div class="bg-white p-5 rounded-xl shadow-sm border border-slate-200">
+          <div class="text-xs font-bold text-amber-600 uppercase mb-1">ขั้นตอนที่ 2</div>
+          <div class="font-bold text-blue-950 text-lg">ประกาศรายชื่อ</div>
+          <div class="text-sm text-slate-600 mt-1">ระบุวันประกาศผู้มีสิทธิ์สอบ</div>
+        </div>
+        <div class="bg-white p-5 rounded-xl shadow-sm border border-slate-200">
+          <div class="text-xs font-bold text-amber-600 uppercase mb-1">ขั้นตอนที่ 3</div>
+          <div class="font-bold text-blue-950 text-lg">สอบสัมภาษณ์</div>
+          <div class="text-sm text-slate-600 mt-1">ระบุวันสอบสัมภาษณ์</div>
+        </div>
+        <div class="bg-white p-5 rounded-xl shadow-sm border border-slate-200">
+          <div class="text-xs font-bold text-amber-600 uppercase mb-1">ขั้นตอนที่ 4</div>
+          <div class="font-bold text-blue-950 text-lg">รายงานตัว / มอบตัว</div>
+          <div class="text-sm text-slate-600 mt-1">ระบุวันรายงานตัว</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- สาขาวิชาที่เปิดรับ -->
+    <section>
+      <div class="flex flex-wrap justify-between items-end gap-4 mb-6">
+        <h2 class="text-2xl font-bold text-blue-950 flex items-center gap-2">
+          <span class="w-2 h-7 bg-amber-400 rounded-full inline-block"></span>
+          สาขาวิชาที่เปิดรับสมัคร (ปวช.)
+        </h2>
+        <div class="flex gap-2 text-sm">
+          <button onclick="filterMajor('all')" class="filter-btn bg-blue-950 text-white px-4 py-1.5 rounded-lg">ทั้งหมด</button>
+          <button onclick="filterMajor('ind')" class="filter-btn bg-white border border-slate-300 text-slate-700 px-4 py-1.5 rounded-lg">ช่างอุตสาหกรรม</button>
+          <button onclick="filterMajor('com')" class="filter-btn bg-white border border-slate-300 text-slate-700 px-4 py-1.5 rounded-lg">พาณิชยกรรม / ไอที</button>
+        </div>
+      </div>
+
+      <div id="majorList" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
+        <!-- รายการสาขาจะถูกสร้างด้วย JavaScript ด้านล่าง -->
+      </div>
+    </section>
+
+  </main>
+
+  <!-- ส่วนท้าย -->
+  <footer class="bg-blue-950 text-blue-200 text-center py-6 px-4 text-sm mt-12">
+    <p class="font-medium text-white">งานรับสมัครนักเรียนนักศึกษา วิทยาลัยเทคนิคสุรินทร์</p>
+    <p class="text-xs mt-1 text-blue-300">ระบบรับสมัครออนไลน์ รอบโควตา ประจำปีการศึกษา 2570</p>
+  </footer>
+
+  <script>
+    // แก้ไขรายชื่อสาขาวิชาได้ที่นี่
+    const majors = [
+      { code: '20101', name: 'ช่างยนต์', group: 'ind', groupLabel: 'ประเภทวิชาอุตสาหกรรม' },
+      { code: '20102', name: 'ช่างกลโรงงาน', group: 'ind', groupLabel: 'ประเภทวิชาอุตสาหกรรม' },
+      { code: '20103', name: 'ช่างเชื่อมโลหะ', group: 'ind', groupLabel: 'ประเภทวิชาอุตสาหกรรม' },
+      { code: '20104', name: 'ช่างไฟฟ้ากำลัง', group: 'ind', groupLabel: 'ประเภทวิชาอุตสาหกรรม' },
+      { code: '20105', name: 'ช่างอิเล็กทรอนิกส์', group: 'ind', groupLabel: 'ประเภทวิชาอุตสาหกรรม' },
+      { code: '20106', name: 'ช่างก่อสร้าง', group: 'ind', groupLabel: 'ประเภทวิชาอุตสาหกรรม' },
+      { code: '20201', name: 'การบัญชี', group: 'com', groupLabel: 'ประเภทวิชาพาณิชยกรรม' },
+      { code: '20204', name: 'คอมพิวเตอร์ธุรกิจ', group: 'com', groupLabel: 'ประเภทวิชาพาณิชยกรรม' },
+      { code: '21901', name: 'เทคโนโลยีสารสนเทศ', group: 'com', groupLabel: 'ประเภทวิชาเทคโนโลยีสารสนเทศ' }
+    ];
+
+    function renderMajors(filter) {
+      const container = document.getElementById('majorList');
+      const filtered = filter === 'all' ? majors : majors.filter(m => m.group === filter);
+      container.innerHTML = filtered.map(m => `
+        <div class="bg-white rounded-xl p-5 shadow-sm border border-slate-200 hover:border-amber-400 transition flex flex-col justify-between">
+          <div>
+            <span class="text-xs font-medium px-2.5 py-1 rounded-full ${m.group === 'ind' ? 'bg-blue-50 text-blue-800' : 'bg-amber-50 text-amber-800'}">
+              ${m.groupLabel}
+            </span>
+            <h3 class="text-lg font-bold text-blue-950 mt-3">${m.name}</h3>
+            <p class="text-xs text-slate-500 mt-0.5">รหัสสาขา: ${m.code}</p>
+          </div>
+          <a href="apply.html?major=${encodeURIComponent(m.name)}"
+             class="mt-4 block text-center text-sm font-medium bg-slate-100 hover:bg-amber-400 hover:text-blue-950 text-blue-900 py-2 rounded-lg transition">
+            เลือกสมัครสาขานี้
+          </a>
+        </div>
+      `).join('');
+    }
+
+    function filterMajor(type) {
+      document.querySelectorAll('.filter-btn').forEach(btn => {
+        btn.className = 'filter-btn bg-white border border-slate-300 text-slate-700 px-4 py-1.5 rounded-lg';
+      });
+      event.target.className = 'filter-btn bg-blue-950 text-white px-4 py-1.5 rounded-lg';
+      renderMajors(type);
+    }
+
+    renderMajors('all');
+  </script>
+</body>
+</html>
